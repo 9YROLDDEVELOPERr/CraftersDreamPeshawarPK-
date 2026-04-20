@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafter's Dream — Handmade Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --cream:  #FDFAF4;
+  --ink:    #1A1208;
+  --orange: #E8571A;
+  --warm:   #F5A623;
+  --sage:   #5C8A6E;
+  --dusty:  #C97B5A;
+  --border: #D4C5A9;
+  --mid:    #7A6A52;
+  --card:   #FFFEF9;
+  --red:    #C0392B;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23D4C5A9' fill-opacity='0.18'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hidden { display: none !important; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 900;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; height: 58px;
+  border-bottom: 3px solid var(--orange);
+}
+
+.nav-logo {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem; font-weight: 700;
+  color: var(--warm); cursor: pointer;
+  letter-spacing: 0.5px; user-select: none;
+  display: flex; align-items: center; gap: 7px;
+}
+
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+
+.nav-links li button {
+  background: none; border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; font-weight: 600;
+  color: rgba(255,255,255,0.70); cursor: pointer;
+  padding: 7px 15px; border-radius: 6px;
+  transition: all 0.18s;
+}
+
+.nav-links li button:hover { background: rgba(255,255,255,0.10); color: white; }
+.nav-links li button.active { background: var(--orange); color: white; }
+
+.nav-links li button.admin-btn {
+  border: 1px solid rgba(255,255,255,0.20);
+  color: rgba(255,255,255,0.60);
+}
+.nav-links li button.admin-btn:hover { border-color: var(--warm); color: var(--warm); background: none; }
+
+.hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 5px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: white; border-radius: 2px; }
+
+/* HERO */
+.hero { padding: 52px 24px 38px; text-align: center; border-bottom: 1.5px dashed var(--border); }
+
+.hero-kicker {
+  display: inline-block; background: var(--orange); color: white;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; padding: 5px 16px; border-radius: 3px; margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  font-weight: 700; line-height: 1.1; color: var(--ink); margin-bottom: 12px;
+}
+
+.hero h1 em { font-style: normal; color: var(--orange); }
+.hero p { font-size: 0.97rem; color: var(--mid); max-width: 420px; margin: 0 auto; line-height: 1.65; }
+.deco-line { width: 60px; height: 3px; background: var(--warm); margin: 16px auto 0; border-radius: 2px; }
+
+/* SEARCH */
+.search-strip { max-width: 820px; margin: 0 auto; padding: 26px 20px 6px; }
+.search-wrap { position: relative; margin-bottom: 12px; }
+.search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--mid); pointer-events: none; }
+
+#searchInput {
+  width: 100%; padding: 12px 16px 12px 44px;
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 8px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.93rem; color: var(--ink); outline: none; transition: border-color 0.18s;
+}
+#searchInput:focus { border-color: var(--orange); }
+#searchInput::placeholder { color: #BBA98A; }
+
+.filter-strip { display: flex; gap: 7px; flex-wrap: wrap; }
+
+.filter-chip {
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 20px; padding: 5px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.80rem; font-weight: 600;
+  color: var(--mid); cursor: pointer; transition: all 0.18s;
+}
+.filter-chip:hover { border-color: var(--orange); color: var(--orange); }
+.filter-chip.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+/* PAGE */
+.page { max-width: 1120px; margin: 0 auto; padding: 24px 20px 70px; }
+
+.section-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 22px; border-bottom: 1.5px dashed var(--border); padding-bottom: 12px;
+}
+.section-head h2 { font-family: 'Caveat', cursive; font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+.section-head .sub { font-size: 0.82rem; color: var(--mid); font-weight: 500; }
+
+/* PRODUCT GRID */
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+
+.product-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  position: relative; animation: fadeUp 0.35s ease both;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(26,18,8,0.11); }
+
+.product-img-wrap { position: relative; height: 190px; overflow: hidden; background: #F5EFE0; }
+.product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+.sold-overlay { position: absolute; inset: 0; background: rgba(26,18,8,0.50); display: flex; align-items: center; justify-content: center; }
+.sold-stamp {
+  border: 3px solid var(--red); color: var(--red);
+  font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700;
+  letter-spacing: 3px; padding: 8px 18px; border-radius: 4px;
+  transform: rotate(-12deg); background: rgba(255,255,255,0.92); text-transform: uppercase;
+}
+
+.product-body { padding: 14px 15px 15px; }
+.cat-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sage); margin-bottom: 5px; display: block; }
+.product-name { font-family: 'Caveat', cursive; font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 5px; line-height: 1.3; }
+.product-desc { font-size: 0.80rem; color: var(--mid); line-height: 1.55; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.product-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.product-price { font-family: 'Caveat', cursive; font-size: 1.25rem; font-weight: 700; color: var(--orange); }
+
+.btn-buy {
+  background: var(--orange); color: white; border: none; border-radius: 6px;
+  padding: 8px 16px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background 0.18s, transform 0.18s;
+}
+.btn-buy:hover { background: #C94A12; transform: translateY(-1px); }
+
+.btn-soldout {
+  background: #E8E0D4; color: #9A8A72; border: none; border-radius: 6px;
+  padding: 8px 14px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.80rem; font-weight: 700; cursor: not-allowed; letter-spacing: 0.5px;
+}
+
+.empty-state { grid-column: 1/-1; text-align: center; padding: 70px 20px; color: var(--mid); }
+.empty-state .e-icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+.empty-state p { font-size: 0.95rem; font-weight: 500; }
+
+/* TUTORIALS */
+.tutorials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+
+.tutorial-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  animation: fadeUp 0.35s ease both;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.tutorial-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(26,18,8,0.10); }
+
+.tut-img-wrap { height: 200px; overflow: hidden; background: #F5EFE0; position: relative; }
+.tut-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.tutorial-card:hover .tut-img-wrap img { transform: scale(1.05); }
+
+.tut-label {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--sage); color: white;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 3px;
+}
+
+.tut-body { padding: 18px; }
+.tut-title { font-family: 'Caveat', cursive; font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.tut-steps { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.tut-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; color: #4A3E2A; line-height: 1.5; }
+.step-dot {
+  min-width: 22px; height: 22px; background: var(--warm); color: var(--ink);
+  border-radius: 50%; font-size: 0.72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+
+/* ADMIN */
+.admin-wrap { background: white; border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+.admin-topbar { background: var(--ink); padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; }
+.admin-topbar h2 { font-family: 'Caveat', cursive; font-size: 1.4rem; color: white; font-weight: 700; }
+
+.btn-logout {
+  background: none; border: 1px solid rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.70); padding: 7px 16px; border-radius: 6px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: all 0.18s;
+}
+.btn-logout:hover { border-color: white; color: white; }
+
+.admin-tabs { display: flex; border-bottom: 1.5px solid var(--border); background: #FAFAF6; }
+.a-tab {
+  flex: 1; padding: 14px; background: none;
+  border: none; border-bottom: 2.5px solid transparent; margin-bottom: -1.5px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600;
+  color: var(--mid); cursor: pointer; transition: all 0.18s;
+}
+.a-tab:hover { color: var(--ink); }
+.a-tab.active { color: var(--orange); border-bottom-color: var(--orange); background: white; }
+
+.admin-body { padding: 28px; }
+.a-panel { display: none; }
+.a-panel.active { display: block; }
+
+.a-form {
+  background: #FAFAF6; border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 24px; margin-bottom: 30px;
+}
+.a-form h3 { font-family: 'Caveat', cursive; font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 18px; }
+
+.fg { margin-bottom: 14px; }
+.fg label { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--mid); margin-bottom: 6px; }
+.fg input, .fg textarea {
+  width: 100%; padding: 10px 14px; background: white;
+  border: 1.5px solid var(--border); border-radius: 7px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.90rem; color: var(--ink);
+  outline: none; transition: border-color 0.18s;
+}
+.fg input:focus, .fg textarea:focus { border-color: var(--orange); }
+.fg textarea { resize: vertical; min-height: 80px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Image upload */
+.img-upload-field { display: flex; flex-direction: column; gap: 8px; }
+.upload-btn-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.btn-pick-img {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--ink); color: white; border: none; border-radius: 7px;
+  padding: 9px 16px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: background 0.18s; white-space: nowrap;
+}
+.btn-pick-img:hover { background: #333; }
+.btn-pick-img input[type="file"] { display: none; }
+
+.img-preview-wrap { position: relative; display: none; }
+.img-preview-wrap.show { display: block; }
+.img-preview { width: 80px; height: 80px; object-fit: cover; border-radius: 7px; border: 1.5px solid var(--border); display: block; }
+
+.btn-clear-img {
+  position: absolute; top: -6px; right: -6px;
+  width: 20px; height: 20px; background: var(--red); color: white;
+  border: none; border-radius: 50%; font-size: 0.70rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+
+.url-toggle { font-size: 0.76rem; color: var(--mid); font-weight: 500; margin-top: 2px; }
+.url-toggle a { color: var(--orange); cursor: pointer; text-decoration: underline; }
+.url-row { display: none; margin-top: 6px; }
+.url-row.show { display: block; }
+
+.btn-submit {
+  background: var(--orange); color: white; border: none; border-radius: 7px;
+  padding: 11px 24px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.90rem; font-weight: 700; cursor: pointer; transition: background 0.18s, transform 0.18s; margin-top: 4px;
+}
+.btn-submit:hover { background: #C94A12; transform: translateY(-1px); }
+
+.list-head { font-family: 'Caveat', cursive; font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+.list-head .lh-count { font-family: 'DM Sans'; font-size: 0.80rem; color: var(--mid); font-weight: 500; }
+
+.admin-list { display: flex; flex-direction: column; gap: 10px; }
+
+.admin-row {
+  display: flex; align-items: center; gap: 14px;
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; transition: border-color 0.18s;
+}
+.admin-row:hover { border-color: #C0A880; }
+
+.admin-row-img { width: 52px; height: 52px; border-radius: 6px; object-fit: cover; background: #F5EFE0; flex-shrink: 0; }
+.admin-row-info { flex: 1; min-width: 0; }
+.admin-row-name { font-weight: 700; font-size: 0.90rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.admin-row-sub { font-size: 0.78rem; color: var(--mid); margin-top: 2px; }
+
+.spill { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px; padding: 2px 9px; border-radius: 20px; display: inline-block; margin-left: 6px; vertical-align: middle; }
+.spill.avail { background: #D1FAE5; color: #065F46; }
+.spill.sold  { background: #FEE2E2; color: #991B1B; }
+
+.admin-row-actions { display: flex; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
+
+.btn-sm { padding: 6px 13px; border: none; border-radius: 5px; font-family: 'DM Sans', sans-serif; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.18s; }
+.btn-mark-sold  { background: #FEF3C7; color: #92400E; }
+.btn-mark-sold:hover  { background: #FDE68A; }
+.btn-mark-avail { background: #D1FAE5; color: #065F46; }
+.btn-mark-avail:hover { background: #A7F3D0; }
+.btn-del        { background: #FEE2E2; color: #991B1B; }
+.btn-del:hover  { background: #FECACA; }
+
+/* Steps builder */
+.steps-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.step-row { display: flex; gap: 7px; align-items: center; }
+.step-row input { flex: 1; }
+
+.btn-rm-step {
+  width: 32px; height: 32px; border: none; background: #FEE2E2; color: #991B1B;
+  border-radius: 50%; font-size: 1rem; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.18s;
+}
+.btn-rm-step:hover { background: #991B1B; color: white; }
+
+.btn-add-step {
+  background: none; border: 1.5px dashed var(--border); border-radius: 7px; padding: 9px; width: 100%;
+  font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--mid);
+  cursor: pointer; transition: all 0.18s;
+}
+.btn-add-step:hover { border-color: var(--orange); color: var(--orange); background: #FFF8F2; }
+
+/* MODALS */
+.overlay {
+  position: fixed; inset: 0; background: rgba(26,18,8,0.65); z-index: 1000;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+.modal { background: white; border-radius: 12px; width: 100%; max-width: 420px; box-shadow: 0 24px 60px rgba(26,18,8,0.22); animation: slideUp 0.28s ease; overflow: hidden; }
+.modal-top { background: var(--ink); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
+.modal-top h3 { font-family: 'Caveat', cursive; font-size: 1.25rem; font-weight: 700; color: white; }
+.modal-x { background: rgba(255,255,255,0.12); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.18s; }
+.modal-x:hover { background: rgba(255,255,255,0.22); }
+.modal-body { padding: 24px; }
+.modal-body p { font-size: 0.92rem; color: var(--mid); line-height: 1.6; margin-bottom: 14px; }
+
+.pw-wrap { position: relative; margin-bottom: 6px; }
+.pw-wrap input {
+  width: 100%; padding: 11px 42px 11px 14px; border: 1.5px solid var(--border);
+  border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  font-weight: 600; outline: none; transition: border-color 0.18s; letter-spacing: 1px;
+}
+.pw-wrap input:focus { border-color: var(--orange); }
+.pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1rem; color: var(--mid); }
+
+.pw-err { color: var(--red); font-size: 0.80rem; font-weight: 600; display: none; margin-top: 5px; }
+.pw-err.show { display: block; }
+
+.btn-enter {
+  width: 100%; margin-top: 16px; padding: 12px; background: var(--orange); color: white;
+  border: none; border-radius: 7px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.18s;
+}
+.btn-enter:hover { background: #C94A12; }
+
+/* Buy modal */
+.buy-top { background: var(--orange) !important; }
+.snap-box { background: #FFF8F2; border: 1.5px solid #F5D5BA; border-radius: 10px; padding: 20px; text-align: center; margin: 10px 0 14px; }
+.snap-platform { font-size: 0.68rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dusty); margin-bottom: 5px; }
+.snap-ghost { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+.snap-handle { font-family: 'Caveat', cursive; font-size: 1.5rem; font-weight: 700; color: var(--orange); }
+.snap-note { font-size: 0.80rem; color: var(--mid); margin-top: 5px; }
+
+/* TOAST */
+.toast-stack { position: fixed; top: 68px; right: 16px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast {
+  background: var(--ink); color: white; padding: 11px 18px; border-radius: 8px;
+  font-size: 0.85rem; font-weight: 600; box-shadow: 0 6px 20px rgba(26,18,8,0.22);
+  animation: slideInR 0.3s ease; pointer-events: auto; max-width: 280px; border-left: 3px solid var(--border);
+}
+.toast.ok  { border-left-color: var(--sage); }
+.toast.bad { border-left-color: var(--red); }
+.toast.inf { border-left-color: var(--warm); }
+.toast.out { animation: slideOutR 0.3s ease forwards; }
+
+/* FOOTER */
+footer { background: var(--ink); color: rgba(255,255,255,0.50); text-align: center; padding: 32px 24px; border-top: 3px solid var(--orange); }
+.footer-logo { font-family: 'Caveat', cursive; font-size: 1.4rem; font-weight: 700; color: var(--warm); margin-bottom: 10px; }
+.footer-badge { display: inline-block; background: rgba(245,166,35,0.14); border: 1px solid rgba(245,166,35,0.28); color: var(--warm); font-size: 0.82rem; font-weight: 600; padding: 6px 18px; border-radius: 4px; margin-bottom: 12px; }
+footer p { font-size: 0.78rem; line-height: 1.7; }
+footer strong { color: rgba(255,255,255,0.80); }
+
+/* ANIMATIONS */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes slideUp  { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+@keyframes slideInR { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:none; } }
+@keyframes slideOutR{ from { opacity:1; transform:none; } to { opacity:0; transform:translateX(40px); } }
+@keyframes shake    { 0%,100%{transform:none} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .nav-links {
+    display: none; position: fixed; top: 58px; left: 0; right: 0;
+    background: var(--ink); flex-direction: column; padding: 12px 16px 16px; gap: 5px;
+    border-bottom: 2px solid var(--orange); z-index: 899;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li button { text-align: left; border-radius: 6px; }
+  .hamburger { display: flex; }
+  .hero { padding: 36px 18px 28px; }
+  .form-row { grid-template-columns: 1fr; }
+  .admin-row { flex-wrap: wrap; }
+  .admin-row-actions { width: 100%; }
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .product-img-wrap { height: 150px; }
+  .admin-body { padding: 18px; }
+  .a-form { padding: 18px; }
+}
+@media (max-width: 420px) {
+  .products-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="goPage('shop')">🎨 Crafter's Dream</div>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><button id="nb-shop"      onclick="goPage('shop')"   class="active">Shop</button></li>
+    <li><button id="nb-tutorials" onclick="goPage('tutorials')">Tutorials</button></li>
+    <li><button id="nb-admin"     onclick="onAdminClick()"   class="admin-btn">Admin</button></li>
+  </ul>
+</nav>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- SHOP -->
+<div id="pg-shop">
+  <div class="hero">
+    <div class="hero-kicker">Handmade with love</div>
+    <h1>Welcome to<br><em>Crafter's Dream!</em></h1>
+    <p>Real handmade crafts made by me — a 9.5 year old who loves creating things ✨</p>
+    <div class="deco-line"></div>
+  </div>
+  <div class="search-strip">
+    <div class="search-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="searchInput" type="text" placeholder="Search products…" oninput="renderProducts()" />
+    </div>
+    <div class="filter-strip" id="filterStrip"></div>
+  </div>
+  <div class="page">
+    <div class="section-head"><h2>All Products</h2><span class="sub" id="productCount"></span></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</div>
+
+<!-- TUTORIALS -->
+<div id="pg-tutorials" class="hidden">
+  <div class="hero">
+    <div class="hero-kicker">DIY Guides</div>
+    <h1>Craft <em>Tutorials</em></h1>
+    <p>Learn how to make your own cool stuff at home, step by step!</p>
+    <div class="deco-line"></div>
+  </div>
+  <div class="page">
+    <div class="section-head"><h2>All Tutorials</h2></div>
+    <div class="tutorials-grid" id="tutorialsGrid"></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="pg-admin" class="hidden">
+  <div class="hero" style="padding:38px 24px 26px;">
+    <div class="hero-kicker">Admin Panel</div>
+    <h1><em>Dashboard</em></h1>
+    <div class="deco-line"></div>
+  </div>
+  <div class="page">
+    <div class="admin-wrap">
+      <div class="admin-topbar">
+        <h2>🔐 Admin Panel</h2>
+        <button class="btn-logout" onclick="doLogout()">Logout</button>
+      </div>
+      <div class="admin-tabs">
+        <button class="a-tab active" onclick="switchTab('products',this)">📦 Products</button>
+        <button class="a-tab"        onclick="switchTab('tutorials',this)">🎓 Tutorials</button>
+      </div>
+      <div class="admin-body">
+
+        <!-- PRODUCTS TAB -->
+        <div class="a-panel active" id="tab-products">
+          <div class="a-form">
+            <h3>Add New Product</h3>
+            <div class="form-row">
+              <div class="fg">
+                <label>Product Name *</label>
+                <input id="pName" type="text" placeholder="e.g. Beaded Bracelet" />
+              </div>
+              <div class="fg">
+                <label>Price (Rs) *</label>
+                <input id="pPrice" type="text" placeholder="e.g. 150" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="fg">
+                <label>Category</label>
+                <input id="pCat" type="text" placeholder="e.g. Jewellery, Keychains…" />
+              </div>
+              <div class="fg">
+                <label>Product Image *</label>
+                <div class="img-upload-field">
+                  <div class="upload-btn-row">
+                    <label class="btn-pick-img">
+                      📷 Pick from Gallery
+                      <input type="file" accept="image/*" id="pImgFile"
+                        onchange="handleImgUpload('pImgFile','pImgPreview','pImgPreviewWrap')" />
+                    </label>
+                    <div class="img-preview-wrap" id="pImgPreviewWrap">
+                      <img class="img-preview" id="pImgPreview" src="" alt="preview" />
+                      <button class="btn-clear-img" onclick="clearImg('pImgFile','pImgPreview','pImgPreviewWrap','pUrlRow')" title="Remove">✕</button>
+                    </div>
+                  </div>
+                  <div class="url-toggle">or <a onclick="toggleUrlRow('pUrlRow')">paste an image link instead</a></div>
+                  <div class="url-row" id="pUrlRow">
+                    <input type="url" id="pImgUrl" placeholder="https://example.com/photo.jpg"
+                      oninput="onUrlInput('pImgUrl','pImgPreview','pImgPreviewWrap')" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fg">
+              <label>Description *</label>
+              <textarea id="pDesc" placeholder="Tell people about this product…"></textarea>
+            </div>
+            <button class="btn-submit" onclick="addProduct()">Publish Product</button>
+          </div>
+          <div class="list-head">Manage Products <span class="lh-count" id="pCount"></span></div>
+          <div class="admin-list" id="adminProdList"></div>
+        </div>
+
+        <!-- TUTORIALS TAB -->
+        <div class="a-panel" id="tab-tutorials">
+          <div class="a-form">
+            <h3>Add New Tutorial</h3>
+            <div class="form-row">
+              <div class="fg">
+                <label>Tutorial Title *</label>
+                <input id="tTitle" type="text" placeholder="e.g. How to make a bracelet" />
+              </div>
+              <div class="fg">
+                <label>Tutorial Image</label>
+                <div class="img-upload-field">
+                  <div class="upload-btn-row">
+                    <label class="btn-pick-img">
+                      📷 Pick from Gallery
+                      <input type="file" accept="image/*" id="tImgFile"
+                        onchange="handleImgUpload('tImgFile','tImgPreview','tImgPreviewWrap')" />
+                    </label>
+                    <div class="img-preview-wrap" id="tImgPreviewWrap">
+                      <img class="img-preview" id="tImgPreview" src="" alt="preview" />
+                      <button class="btn-clear-img" onclick="clearImg('tImgFile','tImgPreview','tImgPreviewWrap','tUrlRow')" title="Remove">✕</button>
+                    </div>
+                  </div>
+                  <div class="url-toggle">or <a onclick="toggleUrlRow('tUrlRow')">paste an image link instead</a></div>
+                  <div class="url-row" id="tUrlRow">
+                    <input type="url" id="tImgUrl" placeholder="https://example.com/photo.jpg"
+                      oninput="onUrlInput('tImgUrl','tImgPreview','tImgPreviewWrap')" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fg">
+              <label>Steps</label>
+              <div class="steps-list" id="stepsList">
+                <div class="step-row">
+                  <input type="text" placeholder="Step 1: Start with…" />
+                  <button class="btn-rm-step" onclick="rmStep(this)">×</button>
+                </div>
+              </div>
+              <button class="btn-add-step" onclick="addStep()">+ Add Step</button>
+            </div>
+            <button class="btn-submit" onclick="addTutorial()">Publish Tutorial</button>
+          </div>
+          <div class="list-head">Manage Tutorials <span class="lh-count" id="tCount"></span></div>
+          <div class="admin-list" id="adminTutList"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">🎨 Crafter's Dream</div>
+  <div class="footer-badge">⭐ This website is designed by a 9.5 year old ⭐</div>
+  <p>Contact us on <strong>SNAPCHAT: CraftersDreamOfficial</strong> 👻</p>
+  <p style="margin-top:4px;">© 2025 Crafter's Dream · All crafts made with love</p>
+</footer>
+
+<!-- MODAL: LOGIN -->
+<div class="overlay hidden" id="m-login" onclick="overlayClick(event,'m-login')">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Admin Login</h3>
+      <button class="modal-x" onclick="closeModal('m-login')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Enter the admin password to manage your shop.</p>
+      <div class="pw-wrap">
+        <input type="password" id="pwInput" placeholder="Password…" onkeydown="if(event.key==='Enter')checkPw()" />
+        <button class="pw-toggle" onclick="togglePw('pwInput',this)">👁</button>
+      </div>
+      <div class="pw-err" id="pwErr">Wrong password — try again!</div>
+      <button class="btn-enter" onclick="checkPw()">Enter Panel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: BUY -->
+<div class="overlay hidden" id="m-buy" onclick="overlayClick(event,'m-buy')">
+  <div class="modal">
+    <div class="modal-top buy-top">
+      <h3>Place Your Order 🛍️</h3>
+      <button class="modal-x" onclick="closeModal('m-buy')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>To order, <strong>contact us on SNAPCHAT:</strong></p>
+      <div class="snap-box">
+        <div class="snap-platform">Snapchat</div>
+        <span class="snap-ghost">👻</span>
+        <div class="snap-handle">CraftersDreamOfficial</div>
+        <div class="snap-note">Send a snap with the product name and we'll sort you out! 🌟</div>
+      </div>
+      <p style="font-size:0.78rem;color:#BBA98A;">We reply fast — usually the same day!</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SOLD-OUT PASSWORD -->
+<div class="overlay hidden" id="m-sold" onclick="overlayClick(event,'m-sold')">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Admin Required</h3>
+      <button class="modal-x" onclick="closeModal('m-sold')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Enter admin password to change sold-out status.</p>
+      <div class="pw-wrap">
+        <input type="password" id="soldPwInput" placeholder="Password…" onkeydown="if(event.key==='Enter')checkSoldPw()" />
+      </div>
+      <div class="pw-err" id="soldPwErr">Wrong password!</div>
+      <button class="btn-enter" onclick="checkSoldPw()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+const PW = 'Craft_Live_Fun77';
+let activePage = 'shop', activeFilter = 'All', pendingToggleId = null, menuOpen = false;
+
+const DB = {
+  prods()      { return JSON.parse(localStorage.getItem('cd2_prods') || '[]'); },
+  saveProds(d) { localStorage.setItem('cd2_prods', JSON.stringify(d)); },
+  tuts()       { return JSON.parse(localStorage.getItem('cd2_tuts')  || '[]'); },
+  saveTuts(d)  { localStorage.setItem('cd2_tuts',  JSON.stringify(d)); },
+  isAdmin()    { return sessionStorage.getItem('cd2_admin') === '1'; },
+  login()      { sessionStorage.setItem('cd2_admin','1'); },
+  logout()     { sessionStorage.removeItem('cd2_admin'); }
+};
+
+/* Remove old sample data */
+(function() {
+  DB.saveProds(DB.prods().filter(p => ![1001,1002,1003,1004,1005,1006].includes(p.id)));
+  DB.saveTuts (DB.tuts() .filter(t => ![2001,2002].includes(t.id)));
+})();
+
+/* Temp image storage (file → base64 or URL) */
+const _imgs = {};
+
+function handleImgUpload(fileId, previewId, wrapId) {
+  const file = document.getElementById(fileId).files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const MAX = 700;
+      let w = img.width, h = img.height;
+      if (w > h && w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
+      else if (h > MAX)     { w = Math.round(w * MAX / h); h = MAX; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      _imgs[fileId] = dataUrl;
+      document.getElementById(previewId).src = dataUrl;
+      document.getElementById(wrapId).classList.add('show');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function onUrlInput(urlId, previewId, wrapId) {
+  const val = document.getElementById(urlId).value.trim();
+  if (val) {
+    _imgs[urlId] = val;
+    document.getElementById(previewId).src = val;
+    document.getElementById(wrapId).classList.add('show');
+  }
+}
+
+function clearImg(fileId, previewId, wrapId, urlRowId) {
+  document.getElementById(fileId).value = '';
+  document.getElementById(previewId).src = '';
+  document.getElementById(wrapId).classList.remove('show');
+  const urlRow = document.getElementById(urlRowId);
+  if (urlRow) { const inp = urlRow.querySelector('input'); if(inp) inp.value=''; }
+  delete _imgs[fileId];
+  // also clear any url key for this form
+  Object.keys(_imgs).forEach(k => { if (k.endsWith('Url') && k.startsWith(fileId.replace('File',''))) delete _imgs[k]; });
+}
+
+function toggleUrlRow(rowId) { document.getElementById(rowId).classList.toggle('show'); }
+
+function getImg(fileId) {
+  const urlId = fileId.replace('File','Url');
+  return _imgs[fileId] || _imgs[urlId] || '';
+}
+
+/* NAV */
+function toggleMenu() { menuOpen = !menuOpen; document.getElementById('navLinks').classList.toggle('open', menuOpen); }
+
+function goPage(p) {
+  if (p === 'admin' && !DB.isAdmin()) { openModal('m-login'); return; }
+  activePage = p;
+  ['shop','tutorials','admin'].forEach(id => {
+    document.getElementById('pg-'+id).classList.toggle('hidden', id !== p);
+    document.getElementById('nb-'+id).classList.toggle('active', id === p);
+  });
+  if (p === 'shop')      { buildFilters(); renderProducts(); }
+  if (p === 'tutorials') renderTutorials();
+  if (p === 'admin')     renderAdmin();
+  menuOpen = false;
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function onAdminClick() {
+  if (DB.isAdmin()) goPage('admin');
+  else { openModal('m-login'); setTimeout(()=>document.getElementById('pwInput')?.focus(),80); }
+}
+
+/* FILTERS */
+function buildFilters() {
+  const cats = ['All', ...new Set(DB.prods().map(p => p.cat||'Other'))];
+  const el = document.getElementById('filterStrip');
+  el.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'filter-chip' + (c===activeFilter?' active':'');
+    b.textContent = c;
+    b.onclick = () => { activeFilter = c; buildFilters(); renderProducts(); };
+    el.appendChild(b);
+  });
+}
+
+/* RENDER PRODUCTS */
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const q = (document.getElementById('searchInput').value||'').toLowerCase();
+  let list = DB.prods();
+  if (activeFilter !== 'All') list = list.filter(p => (p.cat||'Other') === activeFilter);
+  if (q) list = list.filter(p => (p.name+p.desc+(p.cat||'')).toLowerCase().includes(q));
+  document.getElementById('productCount').textContent = list.length + ' item' + (list.length!==1?'s':'');
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><span class="e-icon">${q?'🔍':'🛍️'}</span><p>${q?'Nothing found for "'+esc(q)+'"':'No products yet — add some in the Admin panel!'}</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const fb = 'https://via.placeholder.com/400x300/F5EFE0/7A6A52?text=🎨';
+    return `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${esc(p.img||'')}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${fb}'" />
+        ${p.sold?`<div class="sold-overlay"><div class="sold-stamp">Sold Out</div></div>`:''}
+      </div>
+      <div class="product-body">
+        <span class="cat-tag">${esc(p.cat||'Craft')}</span>
+        <div class="product-name">${esc(p.name)}</div>
+        <div class="product-desc">${esc(p.desc||'')}</div>
+        <div class="product-footer">
+          <span class="product-price">Rs ${esc(p.price)}</span>
+          ${p.sold
+            ? `<button class="btn-soldout" disabled>Sold Out</button>`
+            : `<button class="btn-buy" onclick="openModal('m-buy')">Buy Now</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* RENDER TUTORIALS */
+function renderTutorials() {
+  const grid = document.getElementById('tutorialsGrid');
+  const list = DB.tuts();
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><span class="e-icon">🎓</span><p>No tutorials yet — add some in the Admin panel!</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(t => {
+    const fb = 'https://via.placeholder.com/600x400/F5EFE0/7A6A52?text=🎓';
+    const steps = (t.steps||[]).map((s,i)=>`<li><span class="step-dot">${i+1}</span><span>${esc(s)}</span></li>`).join('');
+    return `
+    <div class="tutorial-card">
+      <div class="tut-img-wrap">
+        <img src="${esc(t.img||'')}" alt="${esc(t.title)}" loading="lazy" onerror="this.src='${fb}'" />
+        <span class="tut-label">DIY Tutorial</span>
+      </div>
+      <div class="tut-body">
+        <div class="tut-title">${esc(t.title)}</div>
+        <ul class="tut-steps">${steps}</ul>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ADMIN */
+function renderAdmin() { renderAdminProds(); renderAdminTuts(); }
+
+function renderAdminProds() {
+  const list = DB.prods();
+  document.getElementById('pCount').textContent = list.length + ' product'+(list.length!==1?'s':'');
+  const el = document.getElementById('adminProdList');
+  if (!list.length) { el.innerHTML='<p style="color:var(--mid);font-size:0.88rem;padding:12px 0;">No products yet. Add one above!</p>'; return; }
+  el.innerHTML = list.map(p => {
+    const fb='https://via.placeholder.com/52x52/F5EFE0/7A6A52?text=🎨';
+    return `
+    <div class="admin-row">
+      <img class="admin-row-img" src="${esc(p.img||'')}" onerror="this.src='${fb}'" />
+      <div class="admin-row-info">
+        <div class="admin-row-name">${esc(p.name)}<span class="spill ${p.sold?'sold':'avail'}">${p.sold?'SOLD OUT':'AVAILABLE'}</span></div>
+        <div class="admin-row-sub">Rs ${esc(p.price)} · ${esc(p.cat||'—')}</div>
+      </div>
+      <div class="admin-row-actions">
+        ${p.sold
+          ? `<button class="btn-sm btn-mark-avail" onclick="initSoldToggle(${p.id})">Mark Available</button>`
+          : `<button class="btn-sm btn-mark-sold"  onclick="initSoldToggle(${p.id})">Mark Sold Out</button>`}
+        <button class="btn-sm btn-del" onclick="deleteProd(${p.id})">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAdminTuts() {
+  const list = DB.tuts();
+  document.getElementById('tCount').textContent = list.length + ' tutorial'+(list.length!==1?'s':'');
+  const el = document.getElementById('adminTutList');
+  if (!list.length) { el.innerHTML='<p style="color:var(--mid);font-size:0.88rem;padding:12px 0;">No tutorials yet. Add one above!</p>'; return; }
+  el.innerHTML = list.map(t => {
+    const fb='https://via.placeholder.com/52x52/F5EFE0/7A6A52?text=🎓';
+    return `
+    <div class="admin-row">
+      <img class="admin-row-img" src="${esc(t.img||'')}" onerror="this.src='${fb}'" />
+      <div class="admin-row-info">
+        <div class="admin-row-name">${esc(t.title)}</div>
+        <div class="admin-row-sub">${t.steps.length} step${t.steps.length!==1?'s':''}</div>
+      </div>
+      <div class="admin-row-actions">
+        <button class="btn-sm btn-del" onclick="deleteTut(${t.id})">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addProduct() {
+  const name  = document.getElementById('pName').value.trim();
+  const price = document.getElementById('pPrice').value.trim();
+  const cat   = document.getElementById('pCat').value.trim() || 'Other';
+  const desc  = document.getElementById('pDesc').value.trim();
+  const img   = getImg('pImgFile');
+  if (!name || !price || !desc) { toast('Fill in name, price and description!','bad'); return; }
+  if (!img) { toast('Please pick a photo from your gallery!','bad'); return; }
+  const list = DB.prods();
+  list.push({ id: Date.now(), name, price, cat, desc, img, sold: false });
+  DB.saveProds(list);
+  ['pName','pPrice','pCat','pDesc'].forEach(id => document.getElementById(id).value='');
+  clearImg('pImgFile','pImgPreview','pImgPreviewWrap','pUrlRow');
+  document.getElementById('pUrlRow').classList.remove('show');
+  renderAdminProds(); buildFilters();
+  toast('Product published! 🎉','ok');
+}
+
+function deleteProd(id) {
+  if (!confirm('Delete this product?')) return;
+  DB.saveProds(DB.prods().filter(p => p.id!==id));
+  renderAdminProds(); buildFilters();
+  toast('Product deleted.','inf');
+}
+
+function initSoldToggle(id) {
+  pendingToggleId = id;
+  openModal('m-sold');
+  setTimeout(()=>document.getElementById('soldPwInput')?.focus(),80);
+}
+
+function checkSoldPw() {
+  const pw = document.getElementById('soldPwInput').value;
+  if (pw === PW) {
+    document.getElementById('soldPwInput').value='';
+    document.getElementById('soldPwErr').classList.remove('show');
+    closeModal('m-sold');
+    const list = DB.prods();
+    const p = list.find(x=>x.id===pendingToggleId);
+    if (p) { p.sold=!p.sold; DB.saveProds(list); renderAdminProds(); toast(p.sold?`"${p.name}" marked Sold Out`:`"${p.name}" is now Available`, p.sold?'bad':'ok'); }
+    pendingToggleId = null;
+  } else {
+    document.getElementById('soldPwErr').classList.add('show');
+    document.getElementById('soldPwInput').value='';
+    document.getElementById('soldPwInput').focus();
+  }
+}
+
+function addStep() {
+  const list = document.getElementById('stepsList');
+  const n = list.children.length+1;
+  const row = document.createElement('div');
+  row.className='step-row';
+  row.innerHTML=`<input type="text" placeholder="Step ${n}: …" /><button class="btn-rm-step" onclick="rmStep(this)">×</button>`;
+  list.appendChild(row);
+  row.querySelector('input').focus();
+}
+
+function rmStep(btn) {
+  const list = document.getElementById('stepsList');
+  if (list.children.length<=1) { toast('Need at least one step!','bad'); return; }
+  btn.closest('.step-row').remove();
+}
+
+function addTutorial() {
+  const title = document.getElementById('tTitle').value.trim();
+  const img   = getImg('tImgFile');
+  const steps = Array.from(document.querySelectorAll('#stepsList .step-row input')).map(i=>i.value.trim()).filter(Boolean);
+  if (!title) { toast('Enter a tutorial title!','bad'); return; }
+  if (!steps.length) { toast('Add at least one step!','bad'); return; }
+  const list = DB.tuts();
+  list.push({ id: Date.now(), title, img, steps });
+  DB.saveTuts(list);
+  document.getElementById('tTitle').value='';
+  clearImg('tImgFile','tImgPreview','tImgPreviewWrap','tUrlRow');
+  document.getElementById('tUrlRow').classList.remove('show');
+  document.getElementById('stepsList').innerHTML=`<div class="step-row"><input type="text" placeholder="Step 1: Start with…" /><button class="btn-rm-step" onclick="rmStep(this)">×</button></div>`;
+  renderAdminTuts();
+  toast('Tutorial published! 🎉','ok');
+}
+
+function deleteTut(id) {
+  if (!confirm('Delete this tutorial?')) return;
+  DB.saveTuts(DB.tuts().filter(t=>t.id!==id));
+  renderAdminTuts();
+  toast('Tutorial deleted.','inf');
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.a-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.a-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function checkPw() {
+  const val = document.getElementById('pwInput').value;
+  if (val===PW) {
+    DB.login();
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwErr').classList.remove('show');
+    closeModal('m-login');
+    goPage('admin');
+    toast('Welcome to the Admin Panel!','ok');
+  } else {
+    document.getElementById('pwErr').classList.add('show');
+    document.getElementById('pwInput').value='';
+    const inp = document.getElementById('pwInput');
+    inp.style.animation='shake 0.35s ease';
+    setTimeout(()=>inp.style.animation='',350);
+    inp.focus();
+  }
+}
+
+function doLogout() { DB.logout(); goPage('shop'); toast('Logged out.','inf'); }
+
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  inp.type = inp.type==='password'?'text':'password';
+  btn.textContent = inp.type==='password'?'👁':'🙈';
+}
+
+function openModal(id)  { document.getElementById(id).classList.remove('hidden'); document.body.style.overflow='hidden'; }
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
+  document.body.style.overflow='';
+  document.querySelectorAll(`#${id} .pw-err`).forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll(`#${id} input[type=password]`).forEach(i=>i.value='');
+}
+function overlayClick(e,id) { if(e.target===e.currentTarget) closeModal(id); }
+document.addEventListener('keydown', e => { if(e.key==='Escape') ['m-login','m-buy','m-sold'].forEach(closeModal); });
+
+function toast(msg, type='inf') {
+  const el = document.createElement('div');
+  el.className=`toast ${type}`; el.textContent=msg;
+  document.getElementById('toastStack').appendChild(el);
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),300); },3000);
+}
+
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+goPage('shop');
+</script>
+</body>
+</html>
